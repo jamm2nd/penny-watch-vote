@@ -183,8 +183,9 @@ function logo(b){
 const tile=(b,extra='')=>`<button class="tile${sel===b.id?' sel':''}" data-id="${esc(b.id)}" title="${esc(b.n)}" aria-label="${esc(b.n)}">${logo(b)}${extra}</button>`;
 /* ---------- persistence ---------- */
 function clean(v){const o={t:{},p:{}};if(!v||typeof v!=='object')return o;
-  const v8=v.s===8;for(let[k,x]of Object.entries(v.t||{})){if(!v8)x=OLD6[x];if(BY[k]&&Number.isInteger(x)&&x>=1&&x<=8)o.t[k]=x}
-  for(const k of Object.keys(v.p||{}))if(BY[k]&&!o.t[k])o.p[k]=1;return o}
+  const v8=v.s===8;for(let[k,x]of Object.entries(v.t||{})){if(!v8)x=OLD6[x];k=ALIAS[k]||k;if(BY[k]&&Number.isInteger(x)&&x>=1&&x<=8&&!(o.t[k]>x))o.t[k]=x}
+  for(let k of Object.keys(v.p||{})){k=ALIAS[k]||k;if(BY[k]&&!o.t[k])o.p[k]=1}return o}
+const ALIAS={benlydesign:'benlywatch'};
 function loadLocal(){try{const v=JSON.parse(localStorage.getItem(LS));if(v)me=clean(v)}catch(e){}}
 function saveLocal(){try{localStorage.setItem(LS,JSON.stringify({...me,s:8}))}catch(e){}}
 let dirty=false,writing=false,timer=null;
@@ -346,7 +347,7 @@ async function boot(){
   recompute();route();
   [1,2,3,4].forEach(i=>fetch(`logos-${i}.json`).then(r=>r.json()).then(p=>{for(const[k,v]of Object.entries(p))if(/^data:image\/(png|svg\+xml);base64,[A-Za-z0-9+/=]+$/.test(v))LOGO[k]=v;route()}).catch(()=>{}));
   uid=RID;canWrite=!!API;docs.set(uid,me);notice();
-  if(API){await pull(true);setInterval(()=>{if(!document.hidden)pull()},20000)}
+  if(API){await pull(true);setInterval(()=>{if(!document.hidden)pull()},60000)}
   notice()}
 boot();
 }
