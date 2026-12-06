@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 Penny Watch 티어리스트 투표</title>
+<meta name="description" content="Penny Watch 클럽 2026 시계 브랜드 티어리스트 투표">
+<meta property="og:title" content="2026 Penny Watch 티어리스트 투표">
+<meta property="og:description" content="브랜드를 SSS부터 E까지 티어에 끌어다 놓아 주세요.">
+<meta property="og:image" content="https://jamm2nd.github.io/penny-watch-vote/thumb.jpg">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Syncopate:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: an official club ballot: formal, quiet, exact; the crest sets the tone.
+   IDEA: a watchmaking society's annual ranking sheet, engraved and sealed.
+   PICTURE: the six-row tier board itself, dial-black tiles carrying white brand marks.
+   COLOUR and TYPE (G1 Bench Leather): dark olive leather, brass, cream ink; tiers run gold, champagne, chartreuse, sage, olive, moss, umber, oxblood. Greens and warm hues only, never blue, purple or cyan. Brand logos tinted muted sage via --logo. Cinzel tier letters, IBM Plex Sans KR body.
+   LAYOUT: crest lockup header, two tabs, board on top, the two-group queue under it. */
+:root{color-scheme:dark;--bg:#12160d;--panel:#1a2014;--tile:#232c1d;--line:#36402a;--ink:#f1e7cf;--mut:#b3ac8e;--acc:#c9a45c;--logo:brightness(0) invert(.86) sepia(.5) hue-rotate(30deg) saturate(.7) drop-shadow(0 1.5px 1.2px rgba(0,0,0,.75))}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(ellipse 90% 50% at 50% -8%,rgba(255,214,140,.13),transparent 60%),repeating-radial-gradient(circle at 30% 40%,rgba(255,255,255,.012) 0 1px,transparent 1px 4px),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.55 'IBM Plex Sans KR',system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,14px)}
+header{padding:14px 0 4px;text-align:center}
+header img{width:min(780px,100%);height:auto;display:block;margin:0 auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.sync{text-align:center;color:var(--mut);font-size:12px;min-height:16px;margin-top:4px;opacity:.8}
+.stats{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;color:var(--mut);font-size:14px;margin-top:10px}
+.stats b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+nav{position:sticky;top:0;z-index:20;background:rgba(18,22,13,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin-top:10px}
+nav .wrap{display:flex;justify-content:center;gap:6px}
+nav a{color:var(--mut);text-decoration:none;padding:13px 16px 11px;border-bottom:2px solid transparent;font-weight:500}
+nav a.on{color:var(--ink);border-color:var(--acc)}
+.notice{margin:14px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-size:14px;color:var(--mut);display:none}
+.notice.show{display:block}.notice b{color:var(--ink)}
+section{display:none;padding:18px 0 90px}section.on{display:block}
+.help{color:var(--mut);font-size:15px;margin:0 0 12px;max-width:72ch}
+.board{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.row{display:grid;grid-template-columns:96px minmax(0,1fr);border-top:1px solid var(--line);min-height:84px}
+.row:first-child{border-top:0}
+.lab{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6px;color:#16130c}
+.lab b{font:700 30px/1 'Cinzel',serif}
+.lab span{font:600 10px/1 'Cinzel',serif;letter-spacing:.18em;text-transform:uppercase;margin-top:5px;opacity:.75}
+.lab.dk{color:#f4ecd8}
+.zone{display:flex;flex-wrap:wrap;gap:6px;padding:8px;align-content:flex-start;background:var(--panel)}
+.zone.over{background:#26301f}
+.empty{color:var(--mut);font-size:13px;align-self:center;padding:0 6px}
+.tile{position:relative;width:108px;height:80px;border-radius:8px;background:var(--tile);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:7px;cursor:pointer;color:var(--ink);flex:none;touch-action:manipulation;font:inherit}
+.tile.sel{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
+.tile img{display:block;max-width:100%;object-fit:contain;pointer-events:none;filter:var(--logo)}
+.tile .sym{max-height:40px}.tile .wm{max-height:11px;max-width:86%}.tile .full{max-height:44px;max-width:90%}
+.tile .txt{color:#d4d6bc;text-shadow:0 1.5px 1.2px rgba(0,0,0,.75);font:600 11px/1.15 'Cormorant Garamond',serif;letter-spacing:.06em;text-align:center}
+.tile .sc{position:absolute;right:4px;top:2px;font-size:11px;color:var(--mut);font-variant-numeric:tabular-nums}
+.tile:focus-visible,.btn:focus-visible,.chip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.queue{margin-top:22px}
+.qt{margin:0;font:600 20px/1.2 'Cinzel',serif;letter-spacing:.06em}
+.qhead{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.rounds{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:transparent;color:var(--mut);border-radius:999px;padding:7px 13px;font:inherit;font-size:14px;cursor:pointer;min-height:38px}
+.chip.on{background:var(--ink);color:#12160d;border-color:var(--ink)}
+.chip small{opacity:.75;margin-left:4px;font-variant-numeric:tabular-nums}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input[type=search],textarea{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:9px 12px;font:inherit;font-size:16px}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:9px 14px;font:inherit;font-size:14px;cursor:pointer;min-height:44px}
+.btn.pri{background:var(--ink);color:#12160d;border-color:var(--ink);font-weight:600}
+.pool{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding:10px;border:1px dashed var(--line);border-radius:12px;min-height:90px}
+.rdesc{color:var(--mut);font-size:14px;margin:8px 0 0}
+.progress{height:4px;background:var(--line);border-radius:2px;margin-top:12px;overflow:hidden}.progress i{display:block;height:100%;background:var(--acc)}
+details.passed{margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--panel)}
+details.passed summary{cursor:pointer;color:var(--mut);font-size:14px}
+details.passed .pool{border:0;padding:10px 0 0}
+.dock{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:30;background:#1d2416;border:1px solid var(--line);border-radius:14px;padding:8px;display:none;gap:6px;align-items:center;box-shadow:0 12px 30px rgba(0,0,0,.55);max-width:calc(100vw - 16px);flex-wrap:wrap;justify-content:center}
+.dock.show{display:flex;width:max-content}
+.dock .nm{padding:0 6px;font-weight:600;font-size:14px;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dock .tb{min-width:44px;height:46px;border-radius:9px;border:0;font:700 18px 'Cinzel',serif;cursor:pointer;padding:0 8px}
+.dock .ps[data-k="-1"]{font:700 13px 'Syncopate','Arial Black',sans-serif;letter-spacing:.08em;color:#f4ecd8;background:linear-gradient(180deg,#9a3a2e,#6e2522);border-color:#8e3a2c}
+.dock .ps{height:46px;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:14px;padding:0 12px;cursor:pointer}
+.rbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}
+.rbar label{color:var(--mut);font-size:14px;display:flex;gap:8px;align-items:center}
+select{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;font-size:15px;min-height:40px}
+table{width:100%;border-collapse:collapse;margin-top:22px;font-size:15px}
+th{font-weight:500;color:var(--mut);text-align:left;border-bottom:1px solid var(--line);padding:8px 6px;font-size:13px}
+td{border-bottom:1px solid var(--line);padding:8px 6px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tchip{display:inline-block;min-width:30px;padding:0 4px;height:24px;border-radius:5px;text-align:center;font:700 13px/24px 'Cinzel',serif;color:#16130c;margin-right:6px}
+.dist{display:flex;height:8px;border-radius:3px;overflow:hidden;min-width:80px;background:var(--line)}
+.admin{margin-top:28px;border:1px solid var(--line);border-radius:12px;padding:16px;display:none}
+.admin.show{display:block}.admin textarea{width:100%;min-height:80px;margin:8px 0}
+footer{color:var(--mut);font-size:13px;padding:22px 0 90px;border-top:1px solid var(--line)}
+.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#1d2416;border:1px solid var(--line);padding:8px 14px;border-radius:999px;font-size:14px;z-index:40;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+.tile{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.tile.lift{opacity:.3}
+.ghost{position:fixed;left:0;top:0;z-index:60;pointer-events:none;margin:0;box-shadow:0 14px 28px rgba(0,0,0,.6);border-color:var(--acc)}
+.ghost.pass{border-color:#8e3a2c;box-shadow:0 0 0 2px #8e3a2c,0 14px 28px rgba(0,0,0,.6)}
+body.dragging{cursor:grabbing}
+.passhint{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:55;background:#6e2522;color:#f4ecd8;padding:8px 16px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;transition:opacity .15s;pointer-events:none}
+.passhint.show{opacity:1}
+.passbin{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(max(14px,env(safe-area-inset-bottom)) + 70px);z-index:56;width:96px;height:96px;border-radius:50%;border:2px dashed #b4553f;background:rgba(110,37,34,.88);color:#f4ecd8;display:none;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 10px 26px rgba(0,0,0,.55);transition:transform .12s}
+.passbin b{font:700 17px/1 'Syncopate','Arial Black',sans-serif;letter-spacing:.08em}.passbin span{font-size:11px}
+body.dragging .passbin{display:flex}
+@media (max-width:760px),(pointer:coarse){.passbin{left:0;right:0;bottom:0;width:auto;background:linear-gradient(180deg,rgba(150,52,40,.0) 0%,rgba(142,47,42,.86) 30%,#6e2522 70%,#4f1715 100%);border:0;border-top:2px solid rgba(232,140,120,.55);height:calc(96px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);border-radius:18px 18px 0 0;border-width:2px 0 0;flex-direction:row;gap:12px}.passbin b{font-size:26px}.passbin span{font-size:14px}.passbin.over{transform:none;background:linear-gradient(180deg,rgba(190,70,52,.2) 0%,#a8392f 30%,#86271f 70%,#5e1a17 100%)}.passbin b{font-size:24px}}.passbin.over{transform:scale(1.15);border-style:solid;background:#8e2f2a}
+.tile.armed{transform:scale(1.06);border-color:var(--acc);box-shadow:0 6px 16px rgba(0,0,0,.5)}
+body.dragging .dock,body.dragging .undo{display:none}
+.ctx{position:fixed;z-index:70;width:max-content;max-width:calc(100vw - 16px);background:#1d2416;border:1px solid var(--line);border-radius:12px;padding:8px;display:none;flex-direction:column;gap:6px;box-shadow:0 14px 30px rgba(0,0,0,.6)}
+.ctx.show{display:flex}.ctx .cn{font-size:12px;color:var(--mut);padding:0 4px 4px;border-bottom:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctx .ct{display:flex;gap:4px}
+.ctx .tb{min-width:42px;height:42px;border:0;border-radius:7px;font:700 15px 'Cinzel',serif;cursor:pointer;padding:0 6px}
+.ctx .tb:hover{filter:brightness(1.12)}.ctx .tb.on{outline:2px solid var(--ink);outline-offset:1px}
+.ctx .bp{height:52px;border:0;border-radius:8px;background:linear-gradient(180deg,#9a3a2e,#6e2522);color:#f4ecd8;font:700 20px/1 'Syncopate','Arial Black',sans-serif;letter-spacing:.14em;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.ctx .bp:hover:not(:disabled){background:#8e2f2a}
+.ctx .bk{display:flex;justify-content:center;align-items:center;gap:8px;height:42px;border:1px solid #4a5638;border-radius:8px;background:linear-gradient(180deg,#323d26,#262f1d);color:var(--ink);font:inherit;font-weight:600;box-shadow:inset 0 1px 0 rgba(255,255,255,.06);font-size:14px;padding:0 12px;cursor:pointer}
+.ctx .bk small{color:var(--mut);font-size:12px;font-weight:400}.ctx .bk:hover:not(:disabled){background:#3a4630}
+.ctx button:disabled{opacity:.35;cursor:default}
+.undo .btn small{color:var(--mut);font-size:11px;margin-left:4px}
+#pool,#passed{justify-content:center}
+@media (min-width:560px) and (max-aspect-ratio:1/1){main.wrap{padding-left:9vw;padding-right:9vw}}
+.undo{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:35;background:#1d2416;border:1px solid var(--line);border-radius:12px;padding:6px 6px 6px 14px;display:none;gap:10px;align-items:center;font-size:14px;box-shadow:0 10px 24px rgba(0,0,0,.5)}
+.undo.show{display:flex}.undo .btn{min-height:36px;padding:6px 12px}
+@media(max-width:600px){.tile{width:76px;height:58px}.tile .sym{max-height:28px}.tile .full{max-height:30px}.row{grid-template-columns:76px minmax(0,1fr)}.lab b{font-size:22px}.hide-s{display:none}table{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1 class="sr">2026 Penny Watch 티어리스트 투표</h1>
+  <img id="brandHeader" src="brand-header.webp" alt="Penny Watch · The 2026 Tier List · 티어리스트 투표">
+  <div class="stats" id="stats"></div>
+  <div class="sync" id="sync"></div>
+</header>
+<div class="notice" id="notice"></div>
+</div>
+<nav><div class="wrap"><a href="#vote" data-v="vote">내 투표</a><a href="#results" data-v="results">클럽 결과</a></div></nav>
+<main class="wrap">
+<section id="v-vote">
+  <p class="help">브랜드를 눌러 티어를 고르거나, 원하는 티어로 끌어다 놓으세요(모바일은 살짝 누르고 있다가 끌기). 모르거나 평가하고 싶지 않은 브랜드는 <b>끌어서 PASS 영역에 놓거나 판 바깥으로 휙 던지면 PASS</b>로 빠져요. 데스크톱에서는 오른쪽 클릭 메뉴로 티어·PASS를 바로 고를 수 있고, 실수하면 <b>Ctrl+Z</b>로 되돌려요. 위에서부터 차례로 하다가 언제 멈춰도 그때까지의 표가 저장돼요.</p>
+  <div class="board" id="board"></div>
+  <div class="queue">
+    <div class="qhead"><h3 class="qt">브랜드 목록</h3>
+      <div class="tools"><input type="search" id="q" placeholder="브랜드 검색" aria-label="브랜드 검색"><button class="btn" id="passRest">남은 브랜드 모두 PASS</button></div></div>
+    <p class="rdesc" id="rdesc"></p>
+    <div class="progress"><i id="prog"></i></div>
+    <div class="pool zone" id="pool" data-k="0"></div>
+    <details class="passed" id="passedBox"><summary id="passedSum"></summary><div class="pool zone" id="passed" data-k="-1"></div></details>
+    <div class="tools" style="margin-top:14px"><button class="btn" id="reset">내 투표 전체 초기화</button></div>
+  </div>
+</section>
+<section id="v-results">
+  <div class="rbar"><p class="help" style="margin:0">클럽 전체 표를 평균 내서 티어를 정합니다. 표가 적은 브랜드는 전체 평균 쪽으로 살짝 당겨서 계산해요. 오른쪽 위 숫자는 평균 점수(E=1 … SSS=8)예요.</p>
+    <label>최소 표 수 <select id="minv"><option selected>1</option><option>2</option><option>3</option><option>5</option><option>10</option></select></label></div>
+  <div class="board" id="resBoard"></div>
+  <div class="scroll"><table><thead><tr><th class="n">#</th><th>브랜드</th><th class="n">평균</th><th class="n">표</th><th class="n hide-s">PASS</th><th class="hide-s">분포 (SSS→E)</th></tr></thead><tbody id="rank"></tbody></table></div>
+</section>
+</main>
+<div class="dock" id="dock"></div>
+<div class="toast" id="toast"></div>
+<div class="undo" id="undo"></div>
+<div class="passhint" id="passHint">여기서 놓으면 PASS</div>
+<div class="ctx" id="ctx" role="menu"></div>
+<div class="passbin" id="passBin" aria-hidden="true"><b>PASS</b><span>여기에 놓기</span></div>
+<div class="wrap"><footer>Penny Watch Club · 2026. 화면에는 집계만 보이지만, 이 페이지에 접근할 수 있는 사람은 기술적으로 원본 투표 데이터를 볼 수 있습니다. 브랜드 로고는 각 브랜드의 공식 아트워크입니다.</footer></div>
+<script>
+{
+/* Swap logos here: header lockup and crest icon */
+const TIERS=[{k:8,l:'SSS',n:'Haute Horlogerie',c:'#e2c06a'},{k:7,l:'SS',n:'Ultra Luxury',c:'#e8dcb8'},{k:6,l:'S',n:'High-End Luxury',c:'#c8d38a'},{k:5,l:'A',n:'Luxury',c:'#9fb06a'},{k:4,l:'B',n:'Premium',c:'#6f8048',dk:1},{k:3,l:'C',n:'Normal',c:'#4d5a35',dk:1},{k:2,l:'D',n:'Bad',c:'#6b4a2c',dk:1},{k:1,l:'E',n:'Trash',c:'#6e2522',dk:1}];
+const OLD6={6:8,5:6,4:5,3:4,2:3,1:1};/* v2 ballots used 6 tiers; mapped by tier name */
+const TK=Object.fromEntries(TIERS.map(t=>[t.k,t]));
+const NT=TIERS.length;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let B=[],BY={},LOGO={},me={t:{},p:{}},docs=new Map(),uid=null,ref=null,dbRef=null,canWrite=false,isOwner=false;
+let q='',sel=null,view='vote',agg=null;
+const LS='pw26-me';
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('show'),1400)}
+function logo(b){
+  if(b.sym&&b.wm&&LOGO[b.sym]&&LOGO[b.wm])return `<img class="sym" src="${LOGO[b.sym]}" alt=""><img class="wm" src="${LOGO[b.wm]}" alt="">`;
+  const f=b.full||b.wm||b.sym;if(f&&LOGO[f])return `<img class="full" src="${LOGO[f]}" alt="">`;
+  return `<span class="txt">${esc(b.n)}</span>`;
+}
+const tile=(b,extra='')=>`<button class="tile${sel===b.id?' sel':''}" data-id="${esc(b.id)}" title="${esc(b.n)}" aria-label="${esc(b.n)}">${logo(b)}${extra}</button>`;
+/* ---------- persistence ---------- */
+function clean(v){const o={t:{},p:{}};if(!v||typeof v!=='object')return o;
+  const v8=v.s===8;for(let[k,x]of Object.entries(v.t||{})){if(!v8)x=OLD6[x];if(BY[k]&&Number.isInteger(x)&&x>=1&&x<=8)o.t[k]=x}
+  for(const k of Object.keys(v.p||{}))if(BY[k]&&!o.t[k])o.p[k]=1;return o}
+function loadLocal(){try{const v=JSON.parse(localStorage.getItem(LS));if(v)me=clean(v)}catch(e){}}
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify({...me,s:8}))}catch(e){}}
+let dirty=false,writing=false,timer=null;
+function changed(){saveLocal();dirty=true;clearTimeout(timer);timer=setTimeout(flush,700);if(uid)docs.set(uid,me);recompute();stats()}
+async function flush(){if(!API||!dirty)return;if(writing){timer=setTimeout(flush,500);return}
+  writing=true;dirty=false;
+  try{const r=await(await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({id:uid,t:me.t,p:me.p,code:PASS()})})).json();
+    if(r.ok){saveFail=0;setSync('저장됨')}else if(r.error==='passcode'){dirty=true;askPass()}else{setSync('저장 실패: '+String(r.error||''))}}
+  catch(e){dirty=true;saveFail++;setSync('연결이 불안정해요. 다시 시도하는 중…');timer=setTimeout(flush,Math.min(30000,3000*saveFail))}
+  writing=false}
+let saveFail=0;
+const PASS=()=>{try{return localStorage.getItem('pw26pass')||''}catch(e){return''}};
+function setSync(t){const e=$('#sync');if(e)e.textContent=t}
+function askPass(){const n=$('#notice');n.innerHTML='<b>클럽 암호를 입력해 주세요.</b> 단톡방에 공지된 암호를 넣으면 투표가 저장돼요.<br>';
+  const i=document.createElement('input');i.type='password';i.placeholder='클럽 암호';i.className='search';i.style.cssText='margin:8px 8px 0 0;max-width:200px';
+  const b=document.createElement('button');b.className='btn pri';b.textContent='확인';
+  b.onclick=()=>{try{localStorage.setItem('pw26pass',i.value.trim())}catch(e){}n.classList.remove('show');dirty=true;flush()};
+  i.onkeydown=e=>{if(e.key==='Enter')b.click()};n.append(i,b);n.classList.add('show')}
+async function pull(first){try{const r=await(await fetch(API)).json();if(!r.ok)return;
+    docs=new Map();for(const v of r.votes)docs.set(String(v.id),clean({t:v.t,p:v.p,s:8}));
+    if(first){const mine=docs.get(uid),hasLoc=Object.keys(me.t).length+Object.keys(me.p).length;
+      if(mine&&!hasLoc)me=mine;else if(hasLoc&&JSON.stringify(me)!==JSON.stringify(mine||{})){dirty=true;flush()}}
+    docs.set(uid,me);recompute();if(view==='vote')renderVote();else renderResults()}
+  catch(e){if(first)toast('집계를 불러오지 못했어요. 잠시 후 다시 시도할게요.')}}
+/* ---------- aggregate ---------- */
+function recompute(){
+  const all=uid?[...docs.values()]:[me];const T={},P={};let s=0,n=0;
+  for(const v of all){for(const[k,x]of Object.entries(v.t)){(T[k]=T[k]||[0,0,0,0,0,0,0,0,0]);T[k][x]++;T[k][0]++;s+=x;n++}for(const k of Object.keys(v.p))P[k]=(P[k]||0)+1}
+  const gm=n?s/n:4.5,C=2,res={};
+  for(const b of B){const t=T[b.id];if(!t){res[b.id]={n:0,p:P[b.id]||0};continue}
+    let sum=0;for(let k=1;k<=NT;k++)sum+=k*t[k];res[b.id]={n:t[0],avg:sum/t[0],bm:(sum+C*gm)/(t[0]+C),d:t,p:P[b.id]||0}}
+  agg={res,people:all.filter(v=>Object.keys(v.t).length).length,votes:n};
+  if(view==='results')renderResults();
+}
+const tierOf=v=>Math.min(NT,Math.max(1,Math.round(v)));
+function stats(){if(!agg)return;const mine=Object.keys(me.t).length,pass=Object.keys(me.p).length;
+  $('#stats').innerHTML=`<span><b>${agg.people}</b> 명 참여</span><span><b>${agg.votes}</b> 표</span><span>내 진행 <b>${mine+pass}</b> / ${B.length}</span>`}
+/* ---------- vote view ---------- */
+function rowHTML(t,list){return `<div class="row"><div class="lab${t.dk?' dk':''}" style="background:${t.c}"><b>${t.l}</b><span>Class</span></div><div class="zone" data-k="${t.k}">${list||'<span class="empty">여기에 놓기</span>'}</div></div>`}
+function renderVote(){
+  $('#board').innerHTML=TIERS.map(t=>rowHTML(t,B.filter(b=>me.t[b.id]===t.k).map(b=>tile(b)).join(''))).join('');
+  const done=b=>me.t[b.id]||me.p[b.id];
+  const qq=q.trim().toLowerCase();
+  const list=B.filter(b=>!done(b)&&(!qq||b.n.toLowerCase().includes(qq)));
+  $('#rdesc').textContent=qq?`검색 결과 ${list.length}개`:`남은 브랜드 ${list.length}개 · 메이저와 하이엔드·독립 브랜드가 위에, 프리미엄·매스티지·마이크로 브랜드가 아래에 있어요. 모르는 곳은 편하게 PASS.`;
+  $('#prog').style.width=(B.filter(done).length/B.length*100)+'%';
+  $('#pool').innerHTML=list.map(b=>tile(b)).join('')||'<span class="empty">모든 브랜드를 마쳤어요. 클럽 결과 탭에서 확인해 보세요.</span>';
+  $('#passRest').disabled=!!qq||!list.length;
+  const ps=B.filter(b=>me.p[b.id]);$('#passedSum').textContent=`PASS한 브랜드 ${ps.length}개 · 눌러서 다시 평가하기`;
+  $('#passed').innerHTML=ps.map(b=>tile(b)).join('')||'<span class="empty">없음</span>';
+  dock();stats();
+}
+function dock(){const d=$('#dock');if(!sel||view!=='vote'){d.classList.remove('show');return}
+  const b=BY[sel];d.innerHTML=`<span class="nm">${esc(b.n)}</span>`+TIERS.map(t=>`<button class="tb" data-k="${t.k}" style="background:${t.c};color:${t.dk?'#f4ecd8':'#16130c'}">${t.l}</button>`).join('')+`<button class="ps" data-k="-1">PASS</button>`+(me.t[sel]||me.p[sel]?'<button class="ps" data-k="0">되돌리기</button>':'')+'<button class="ps" data-k="x" aria-label="닫기">✕</button>';
+  d.classList.add('show')}
+const HIST=[];/* undo history: one entry per change, newest last */
+function undo(){const h=HIST.pop();if(!h){toast('되돌릴 작업이 없어요');return}delete me.t[h.id];delete me.p[h.id];if(h.t)me.t[h.id]=h.t;else if(h.p)me.p[h.id]=1;sel=null;$('#undo').classList.remove('show');changed();renderVote();toast(`되돌림 · ${BY[h.id].n}`)}
+function place(id,k){const was=me.t[id]?me.t[id]:me.p[id]?-1:0;if(was!==k){HIST.push({id,t:me.t[id],p:me.p[id]});if(HIST.length>200)HIST.shift()}delete me.t[id];delete me.p[id];if(k>0)me.t[id]=k;else if(k<0)me.p[id]=1;sel=null;changed();renderVote()}
+$('#dock').onclick=e=>{const k=e.target.closest('button')?.dataset.k;if(k==null)return;if(k==='x'){sel=null;renderVote();return}place(sel,+k)};
+document.addEventListener('click',e=>{if(view!=='vote')return;
+  if(Date.now()-suppressClick<450)return;
+  const t=e.target.closest('#v-vote .tile');if(t){tapTile(t.dataset.id);return}
+  const z=e.target.closest('#board .zone');if(z&&sel)place(sel,+z.dataset.k)});
+/* drag: pointer-based so it works with mouse and touch. Drop on a tier = rate, on the list = unrate,
+   anywhere else (or a fast throw) = PASS. Touch needs a short hold so normal scrolling still works. */
+let drag=null,suppressClick=0,scrollV=0,scrollRAF=0;
+/* where the pointer is: a tier zone, the list, the PASS bin, or nowhere (= PASS) */
+const zoneAt=(x,y)=>{const el=document.elementFromPoint(x,y);if(!el)return null;if(el.closest('#passBin'))return $('#passBin');return el.closest('#v-vote .zone')};
+function tapTile(id){sel=sel===id?null:id;renderVote()}
+/* right-click menu (mouse only): back to the list on top, PASS below */
+let lastPtr='mouse';document.addEventListener('pointerdown',e=>{lastPtr=e.pointerType},true);
+function closeCtx(){$('#ctx').classList.remove('show')}
+document.addEventListener('contextmenu',e=>{const t=e.target.closest&&e.target.closest('#v-vote .tile');if(!t)return;e.preventDefault();
+  if(lastPtr!=='mouse'&&e.button!==2)return;const id=t.dataset.id,m=$('#ctx'),b=BY[id],done=me.t[id]||me.p[id];
+  m.innerHTML=`<div class="cn">${esc(b.n)}</div><div class="ct">${TIERS.map(t=>`<button data-k="${t.k}" class="tb${me.t[id]===t.k?' on':''}" style="background:${t.c};color:${t.dk?'#f4ecd8':'#16130c'}">${t.l}</button>`).join('')}</div><button data-a="pass" class="bp"${me.p[id]?' disabled':''}>PASS</button><button data-a="back" class="bk"${done?'':' disabled'}>↶ 되돌리기<small>목록으로</small></button>`;
+  m.dataset.id=id;m.classList.add('show');const w=m.offsetWidth,h=m.offsetHeight;
+  m.style.left=Math.min(e.clientX,innerWidth-w-8)+'px';m.style.top=Math.min(e.clientY,innerHeight-h-8)+'px';sel=null;dock()});
+document.addEventListener('click',e=>{const m=$('#ctx');if(!m.classList.contains('show'))return;const btn=e.target.closest('#ctx button');
+  if(btn&&!btn.disabled){const id=m.dataset.id,prev={t:me.t[id],p:me.p[id]};closeCtx();
+    if(btn.dataset.k)place(id,+btn.dataset.k);else if(btn.dataset.a==='back')place(id,0);else{place(id,-1);undoToast(`${BY[id].n} PASS`)}
+    e.stopImmediatePropagation();return}
+  if(!e.target.closest('#ctx'))closeCtx()},true);
+addEventListener('scroll',closeCtx,{passive:true});addEventListener('resize',closeCtx);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCtx();if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&!e.altKey&&(e.key==='z'||e.key==='Z')&&view==='vote'&&!e.target.closest('input,textarea')){e.preventDefault();closeCtx();undo()}});
+document.addEventListener('pointerdown',e=>{if(view!=='vote'||e.button>0)return;const t=e.target.closest('#v-vote .tile');if(!t)return;
+  drag={id:t.dataset.id,el:t,x0:e.clientX,y0:e.clientY,x:e.clientX,y:e.clientY,on:false,armed:false,pid:e.pointerId,touch:e.pointerType!=='mouse',pts:[]};
+  /* touch: hold ~0.25s to pick up, so a normal swipe still scrolls the page */
+  if(drag.touch)drag.hold=setTimeout(()=>{if(drag&&!drag.on){drag.armed=true;drag.el.classList.add('armed');navigator.vibrate&&navigator.vibrate(10)}},250)});
+function startDrag(x,y){const d=drag;d.on=true;clearTimeout(d.hold);d.el.classList.remove('armed');const r=d.el.getBoundingClientRect();
+  d.dx=x-r.left;d.dy=y-r.top;const g=d.el.cloneNode(true);g.classList.remove('sel');g.classList.add('ghost');g.style.width=r.width+'px';g.style.height=r.height+'px';
+  document.body.appendChild(g);d.g=g;d.el.classList.add('lift');document.body.classList.add('dragging');sel=null;dock();moveGhost(x,y)}
+function moveGhost(x,y){const d=drag;d.x=x;d.y=y;d.g.style.transform=`translate(${x-d.dx}px,${y-d.dy}px) rotate(${Math.max(-12,Math.min(12,(x-d.x0)/30))}deg)`;
+  const z=zoneAt(x,y);document.querySelectorAll('#v-vote .zone.over,#passBin.over').forEach(o=>o!==z&&o.classList.remove('over'));if(z)z.classList.add('over');
+  const pass=d.touch?(z&&z.id==='passBin'):(!z||z.id==='passBin');d.g.classList.toggle('pass',!!pass);$('#passHint').classList.toggle('show',!z&&!d.touch);
+  /* auto-scroll near the top and bottom edges so the board can be reached from the list */
+  const edge=Math.min(90,innerHeight*.12),br=$('#passBin').getBoundingClientRect(),bot=br.width>innerWidth*.8?br.top:innerHeight;
+  scrollV=y<edge?-Math.ceil((edge-y)/4):(y>bot-edge&&y<bot)?Math.ceil((y-(bot-edge))/4):0;
+  if(scrollV&&!scrollRAF)scrollRAF=requestAnimationFrame(autoScroll)}
+function autoScroll(){scrollRAF=0;if(!drag||!drag.on||!scrollV)return;scrollBy(0,scrollV);moveGhost(drag.x,drag.y)}
+document.addEventListener('pointermove',e=>{const d=drag;if(!d||e.pointerId!==d.pid)return;
+  const mv=Math.hypot(e.clientX-d.x0,e.clientY-d.y0);
+  if(!d.on){if(d.touch){if(!d.armed){if(mv>10){clearTimeout(d.hold);drag=null}return}if(mv<4)return}else if(mv<6)return;startDrag(e.clientX,e.clientY)}
+  e.preventDefault();d.pts.push([e.clientX,e.clientY,performance.now()]);if(d.pts.length>6)d.pts.shift();moveGhost(e.clientX,e.clientY)},{passive:false});
+document.addEventListener('touchmove',e=>{if(drag&&(drag.on||drag.armed))e.preventDefault()},{passive:false});
+function endDrag(e,cancel){const d=drag;drag=null;scrollV=0;if(!d)return;clearTimeout(d.hold);d.el.classList.remove('armed');
+  if(!d.on){/* a tap (short or long): select the brand and open the tier dock */
+    if(!cancel&&Math.hypot(e.clientX-d.x0,e.clientY-d.y0)<10){suppressClick=Date.now();tapTile(d.id)}return}
+  suppressClick=Date.now();const z=cancel?null:zoneAt(e.clientX,e.clientY);document.body.classList.remove('dragging');d.el.classList.remove('lift');$('#passHint').classList.remove('show');
+  document.querySelectorAll('#v-vote .zone.over,#passBin.over').forEach(o=>o.classList.remove('over'));
+  if(cancel){d.g.remove();renderVote();return}
+  const p=d.pts,a=p[0],b=p[p.length-1];let vx=0,vy=0;if(p.length>1&&b[2]>a[2]){vx=(b[0]-a[0])/(b[2]-a[2]);vy=(b[1]-a[1])/(b[2]-a[2])}
+  const fast=Math.hypot(vx,vy)>1.4;
+  if(d.touch&&!(z&&z.id==='passBin')){d.g.remove();if(z)place(d.id,+z.dataset.k);else renderVote();return}
+  if(z&&z.id!=='passBin'&&!fast){d.g.remove();place(d.id,+z.dataset.k);return}
+  /* thrown, dropped on the PASS bin, or dropped outside: PASS, with a fly-away and an undo */
+  const prev={t:me.t[d.id],p:me.p[d.id]};const g=d.g;const sp=Math.max(.001,Math.hypot(vx,vy));const ux=fast?vx/sp:0,uy=fast?vy/sp:1;
+  g.style.transition='transform .35s ease-out,opacity .35s';g.style.opacity='0';
+  g.style.transform=`translate(${e.clientX-d.dx+ux*240}px,${e.clientY-d.dy+uy*240}px) rotate(${ux>=0?24:-24}deg) scale(.7)`;setTimeout(()=>g.remove(),380);
+  place(d.id,-1);undoToast(`${BY[d.id].n} PASS`)}
+document.addEventListener('pointerup',e=>{if(drag&&e.pointerId===drag.pid)endDrag(e,false)});
+document.addEventListener('pointercancel',e=>{if(drag&&e.pointerId===drag.pid)endDrag(e,true)});
+document.addEventListener('dragstart',e=>{if(e.target.closest&&e.target.closest('.tile'))e.preventDefault()});
+function undoToast(text){const fn=undo;const u=$('#undo');u.innerHTML=`<span>${esc(text)}</span><button class="btn">되돌리기 <small>Ctrl+Z</small></button>`;u.classList.add('show');
+  u.querySelector('button').onclick=()=>{fn();u.classList.remove('show')};clearTimeout(undoToast.h);undoToast.h=setTimeout(()=>u.classList.remove('show'),4500)}
+document.addEventListener('keydown',e=>{if(view!=='vote'||!sel||e.target.closest('input,textarea'))return;const m={'1':8,'2':7,'3':6,'4':5,'5':4,'6':3,'7':2,'8':1,'0':-1,'p':-1};if(m[e.key]!=null)place(sel,m[e.key]);if(e.key==='Escape'){sel=null;renderVote()}});
+$('#q').oninput=e=>{q=e.target.value;renderVote()};
+let arm=0;$('#passRest').onclick=e=>{const L=B.filter(b=>!me.t[b.id]&&!me.p[b.id]);if(!L.length)return;
+  if(Date.now()-arm>3000){arm=Date.now();e.target.textContent=`${L.length}개를 PASS할까요? 한 번 더 누르세요`;setTimeout(()=>e.target.textContent='남은 브랜드 모두 PASS',3000);return}
+  L.forEach(b=>me.p[b.id]=1);e.target.textContent='남은 브랜드 모두 PASS';changed();toast(`${L.length}개 PASS`);renderVote()};
+let arm2=0;$('#reset').onclick=e=>{if(Date.now()-arm2>3000){arm2=Date.now();e.target.textContent='한 번 더 누르면 전체 초기화';setTimeout(()=>e.target.textContent='내 투표 전체 초기화',3000);return}
+  me={t:{},p:{}};e.target.textContent='내 투표 전체 초기화';changed();renderVote()};
+/* ---------- results ---------- */
+function renderResults(){if(!agg)return;const min=+$('#minv').value;
+  const rows=B.map(b=>({b,r:agg.res[b.id]})).filter(x=>x.r.n>=min).sort((x,y)=>y.r.bm-x.r.bm);
+  $('#resBoard').innerHTML=TIERS.map(t=>rowHTML(t,rows.filter(x=>tierOf(x.r.bm)===t.k).map(x=>tile(x.b,`<span class="sc">${x.r.avg.toFixed(1)}</span>`)).join('').replace(/<span class="empty">여기에 놓기<\/span>/,''))).join('').replace(/여기에 놓기/g,'아직 없음');
+  $('#rank').innerHTML=rows.map((x,i)=>{const t=TK[tierOf(x.r.bm)];const d=TIERS.map(tt=>x.r.d[tt.k]?`<i style="width:${x.r.d[tt.k]/x.r.n*100}%;background:${tt.c}" title="${tt.l} ${x.r.d[tt.k]}"></i>`:'').join('');
+    return `<tr><td class="n">${i+1}</td><td><span class="tchip" style="background:${t.c};color:${t.dk?'#f4ecd8':'#16130c'}">${t.l}</span>${esc(x.b.n)}</td><td class="n">${x.r.avg.toFixed(2)}</td><td class="n">${x.r.n}</td><td class="n hide-s">${x.r.p}</td><td class="hide-s"><div class="dist">${d}</div></td></tr>`}).join('')||`<tr><td colspan="6" class="help">표가 ${min}개 이상 모인 브랜드가 아직 없어요.</td></tr>`;
+  }
+$('#minv').onchange=renderResults;
+/* ---------- ballot code fallback ---------- */
+const API='https://script.google.com/macros/s/AKfycbyCh_bLXSfXJopEEiHqshf_jMalMltfFPma5g9poujoGwM2UIuIfkN9onyyLaelMh8CnQ/exec';/* Google Apps Script web app URL (…/exec) */
+let RID='';try{RID=localStorage.getItem('pw26rid')||'';if(!RID){RID=Math.random().toString(36).slice(2,10);localStorage.setItem('pw26rid',RID)}}catch(e){RID=RID||Math.random().toString(36).slice(2,10)}
+const code=()=>'PW26.'+RID+'.'+B.map(b=>me.p[b.id]?'p':String(me.t[b.id]||0)).join('').replace(/0+$/,'');
+function decodeCode(s){if(s.startsWith('PW26:'))return{id:Array.from(s).reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7).toString(36),v:clean(JSON.parse(decodeURIComponent(escape(atob(s.slice(5))))))};
+  const m=/^PW26\.([a-z0-9]{4,12})\.([0-8p]*)$/.exec(s);if(!m)throw 0;const t={},p={};
+  Array.from(m[2]).forEach((c,i)=>{const b=B[i];if(!b)return;if(c==='p')p[b.id]=1;else if(c!=='0')t[b.id]=+c});return{id:m[1],v:clean({t,p})}}
+function notice(){const n=$('#notice');if(API){n.classList.remove('show');return}
+  n.innerHTML='<b>집계 서버가 아직 연결되지 않았어요.</b> 투표는 이 브라우저에 임시로 저장됩니다.';n.classList.add('show')}
+/* ---------- routing ---------- */
+function route(){const h=location.hash.slice(1);view=h==='results'?'results':'vote';
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==='v-'+view));
+  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===view));
+  if(view==='vote')renderVote();else{sel=null;renderResults();if(API&&uid)pull()}dock()}
+addEventListener('hashchange',()=>{route();const y=document.querySelector('main').offsetTop-document.querySelector('nav').offsetHeight;if(scrollY>y)scrollTo(0,y)});
+/* ---------- boot ---------- */
+async function boot(){
+  try{B=await(await fetch('brands.json')).json()}catch(e){$('#stats').textContent='브랜드 목록을 불러오지 못했어요. 새로고침해 주세요.';return}
+  B.forEach(b=>BY[b.id]=b);loadLocal();
+  recompute();route();
+  [1,2,3,4].forEach(i=>fetch(`logos-${i}.json`).then(r=>r.json()).then(p=>{for(const[k,v]of Object.entries(p))if(/^data:image\/(png|svg\+xml);base64,[A-Za-z0-9+/=]+$/.test(v))LOGO[k]=v;route()}).catch(()=>{}));
+  uid=RID;canWrite=!!API;docs.set(uid,me);notice();
+  if(API){await pull(true);setInterval(()=>{if(!document.hidden)pull()},20000)}
+  notice()}
+boot();
+}
+</script>
+</body>
+</html>
