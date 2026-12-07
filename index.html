@@ -164,10 +164,10 @@ body.dragging .dock,body.dragging .undo{display:none}
   </div>
 </section>
 <section id="v-results"><div id="cmp" class="scroll"></div>
-  <div class="rbar"><p class="help" style="margin:0">클럽 전체 표의 평균 점수(E=1 … SSS=8)로 티어를 정해요. 표가 적은 브랜드는 전체 평균 쪽으로 살짝 당겨서 계산하고, <b>SSS는 7.0점 이상</b>이에요. 오른쪽 위 숫자가 평균 점수예요.</p>
+  <div class="rbar"><p class="help" style="margin:0">클럽 전체 표의 평균 점수(E=1 … SSS=8)로 티어를 정해요. 표가 적은 브랜드는 몇 명의 표로 튀지 않게 전체 평균 쪽으로 살짝 당긴 <b>점수</b>로 티어를 정하고, <b>SSS는 7.0점 이상</b>이에요. 로고 오른쪽 위 숫자가 그 점수예요.</p>
     <label>최소 표 수 <select id="minv"><option selected>1</option><option>2</option><option>3</option><option>5</option><option>10</option></select></label></div>
   <div class="board" id="resBoard"></div>
-  <div class="scroll"><table><thead><tr><th class="n">#</th><th>브랜드</th><th class="n">평균</th><th class="n">표</th><th class="n hide-s">PASS</th><th class="hide-s">분포 (SSS→E)</th></tr></thead><tbody id="rank"></tbody></table></div>
+  <div class="scroll"><table><thead><tr><th class="n">#</th><th>브랜드</th><th class="n">점수</th><th class="n hide-s">단순평균</th><th class="n">표</th><th class="n hide-s">PASS</th><th class="hide-s">분포 (SSS→E)</th></tr></thead><tbody id="rank"></tbody></table></div>
 </section>
 </main>
 <div class="dock" id="dock"></div>
@@ -370,9 +370,9 @@ let arm2=0;$('#reset').onclick=e=>{if(Date.now()-arm2>3000){arm2=Date.now();e.ta
 /* ---------- results ---------- */
 function renderResults(){if(!agg)return;renderCompare();const min=+$('#minv').value;
   const rows=B.map(b=>({b,r:agg.res[b.id]})).filter(x=>x.r.n>=min).sort((x,y)=>tierR(y.r)-tierR(x.r)||y.r.bm-x.r.bm);
-  $('#resBoard').innerHTML=TIERS.map(t=>rowHTML(t,rows.filter(x=>tierR(x.r)===t.k).map(x=>tile(x.b,`<span class="sc">${x.r.avg.toFixed(1)}</span>`)).join('').replace(/<span class="empty">여기에 놓기<\/span>/,''))).join('').replace(/여기에 놓기/g,'아직 없음');
+  $('#resBoard').innerHTML=TIERS.map(t=>rowHTML(t,rows.filter(x=>tierR(x.r)===t.k).map(x=>tile(x.b,`<span class="sc">${x.r.bm.toFixed(1)}</span>`)).join('').replace(/<span class="empty">여기에 놓기<\/span>/,''))).join('').replace(/여기에 놓기/g,'아직 없음');
   $('#rank').innerHTML=rows.map((x,i)=>{const t=TK[tierR(x.r)];const d=TIERS.map(tt=>x.r.d[tt.k]?`<i style="width:${x.r.d[tt.k]/x.r.n*100}%;background:${tt.c}" title="${tt.l} ${x.r.d[tt.k]}"></i>`:'').join('');
-    return `<tr><td class="n">${i+1}</td><td><span class="tchip" style="background:${t.c};color:${t.dk?'#f4ecd8':'#16130c'}">${t.l}</span>${esc(x.b.n)}</td><td class="n">${x.r.avg.toFixed(2)}</td><td class="n">${x.r.n}</td><td class="n hide-s">${x.r.p}</td><td class="hide-s"><div class="dist">${d}</div></td></tr>`}).join('')||`<tr><td colspan="6" class="help">표가 ${min}개 이상 모인 브랜드가 아직 없어요.</td></tr>`;
+    return `<tr><td class="n">${i+1}</td><td><span class="tchip" style="background:${t.c};color:${t.dk?'#f4ecd8':'#16130c'}">${t.l}</span>${esc(x.b.n)}</td><td class="n"><b>${x.r.bm.toFixed(2)}</b></td><td class="n hide-s">${x.r.avg.toFixed(2)}</td><td class="n">${x.r.n}</td><td class="n hide-s">${x.r.p}</td><td class="hide-s"><div class="dist">${d}</div></td></tr>`}).join('')||`<tr><td colspan="7" class="help">표가 ${min}개 이상 모인 브랜드가 아직 없어요.</td></tr>`;
   }
 $('#minv').onchange=renderResults;
 /* ---------- ballot code fallback ---------- */
