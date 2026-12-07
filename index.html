@@ -219,12 +219,14 @@ function askPass(){const n=$('#notice');n.innerHTML='<b>클럽 암호를 입력�
   const b=document.createElement('button');b.className='btn pri';b.textContent='확인';
   b.onclick=()=>{try{localStorage.setItem('pw26pass',i.value.trim())}catch(e){}n.classList.remove('show');dirty=true;flush()};
   i.onkeydown=e=>{if(e.key==='Enter')b.click()};n.append(i,b);n.classList.add('show')}
-async function pull(first){try{const r=await(await fetch(API)).json();if(!r.ok)return;
+let lastSig='';
+async function pull(first){if(pull.busy)return;pull.busy=true;try{const txt=await(await fetch(API)).text();const r=JSON.parse(txt);if(!r.ok)return;
+    if(!first&&txt===lastSig)return;lastSig=txt;
     docs=new Map();for(const v of r.votes)docs.set(String(v.id),clean({t:v.t,p:v.p,s:8}));
     if(first){const mine=docs.get(uid),hasLoc=Object.keys(me.t).length+Object.keys(me.p).length;
       if(mine&&!hasLoc)me=mine;else if(hasLoc&&JSON.stringify(me)!==JSON.stringify(mine||{})){dirty=true;flush()}}
-    docs.set(uid,me);recompute();if(view==='vote')renderVote();else renderResults()}
-  catch(e){if(first)toast('집계를 불러오지 못했어요. 잠시 후 다시 시도할게요.')}}
+    docs.set(uid,me);recompute();stats();if(first&&view==='vote')renderVote()}
+  catch(e){if(first)toast('집계를 불러오지 못했어요. 잠시 후 다시 시도할게요.')}finally{pull.busy=false}}
 /* ---------- aggregate ---------- */
 function recompute(){
   const all=uid?[...docs.values()]:[me];const T={},P={};let s=0,n=0;
@@ -383,7 +385,9 @@ async function boot(){
   try{B=await(await fetch('brands.json')).json()}catch(e){$('#stats').textContent='브랜드 목록을 불러오지 못했어요. 새로고침해 주세요.';return}
   B.forEach(b=>BY[b.id]=b);loadLocal();
   recompute();route();
-  [1,2,3,4].forEach(i=>fetch(`logos-${i}.json`).then(r=>r.json()).then(p=>{for(const[k,v]of Object.entries(p))if(/^data:image\/(png|svg\+xml);base64,[A-Za-z0-9+/=]+$/.test(v))LOGO[k]=v;route()}).catch(()=>{}));
+  /* logos arrive as data: URIs; turn each into a short blob: URL once so re-rendering tiles stays cheap */
+  const toURL=v=>{try{const m=/^data:(image\/(?:png|svg\+xml));base64,([A-Za-z0-9+/=]+)$/.exec(v);if(!m)return null;const bin=atob(m[2]),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return URL.createObjectURL(new Blob([u],{type:m[1]}))}catch(e){return null}};
+  [1,2,3,4].forEach(i=>fetch(`logos-${i}.json`).then(r=>r.json()).then(p=>{for(const[k,v]of Object.entries(p)){const u=toURL(v);if(u)LOGO[k]=u}route()}).catch(()=>{}));
   uid=RID;canWrite=!!API;docs.set(uid,me);notice();
   if(API){await pull(true);setInterval(()=>{if(!document.hidden)pull()},60000)}
   notice()}
