@@ -163,8 +163,8 @@ body.dragging .dock,body.dragging .undo{display:none}
     <div class="tools" style="margin-top:14px"><button class="btn" id="reset">내 투표 전체 초기화</button></div>
   </div>
 </section>
-<section id="v-results">
-  <div class="rbar"><p class="help" style="margin:0">투표한 사람의 <b>절반 이상이 준 가장 높은 티어</b>가 그 브랜드의 티어예요. 예를 들어 절반 이상이 SSS를 줬으면 SSS예요. 같은 티어 안에서는 평균 점수 순서이고, 오른쪽 위 숫자가 평균 점수(E=1 … SSS=8)예요.</p>
+<section id="v-results"><div id="cmp" class="scroll"></div>
+  <div class="rbar"><p class="help" style="margin:0">클럽 전체 표의 평균 점수(E=1 … SSS=8)로 티어를 정해요. 표가 적은 브랜드는 전체 평균 쪽으로 살짝 당겨서 계산하고, <b>SSS는 7.0점 이상</b>이에요. 오른쪽 위 숫자가 평균 점수예요.</p>
     <label>최소 표 수 <select id="minv"><option selected>1</option><option>2</option><option>3</option><option>5</option><option>10</option></select></label></div>
   <div class="board" id="resBoard"></div>
   <div class="scroll"><table><thead><tr><th class="n">#</th><th>브랜드</th><th class="n">평균</th><th class="n">표</th><th class="n hide-s">PASS</th><th class="hide-s">분포 (SSS→E)</th></tr></thead><tbody id="rank"></tbody></table></div>
@@ -239,6 +239,15 @@ function recompute(){
   if(view==='results')renderResults();
 }
 const tierOf=v=>Math.min(NT,Math.max(1,Math.round(v)));
+/* club tier: rounded (shrunk) mean score; SSS needs SSS_CUT or more */
+const SSS_CUT=7.0;
+const tierR=r=>r.bm>=SSS_CUT?8:Math.min(7,tierOf(r.bm));
+/* #compare: SSS/SS counts under a few rules, for the organiser to pick from */
+function renderCompare(){const box=$('#cmp');if(location.hash!=='#compare'||!agg){box.innerHTML='';return}
+  const rs=B.map(b=>agg.res[b.id]).filter(r=>r.n>=1),srt=[...rs].sort((a,b)=>b.bm-a.bm);
+  const C=[['평균 반올림 (SSS 7.5)',r=>tierOf(r.bm)]].concat([7.2,7.0,6.8,6.6].map(c=>[`SSS 컷 ${c}`,r=>r.bm>=c?8:Math.min(7,tierOf(r.bm))]),[['과반 기준',r=>r.med]]);
+  const cnt=f=>TIERS.map(t=>rs.filter(r=>f(r)===t.k).length);
+  box.innerHTML=`<table><thead><tr><th>기준</th>${TIERS.map(t=>`<th class="n">${t.l}</th>`).join('')}</tr></thead><tbody>${C.map(([n,f])=>`<tr><td>${esc(n)}</td>${cnt(f).map(v=>`<td class="n">${v}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="help">점수 상위: ${srt.slice(0,8).map(r=>esc(B.find(b=>agg.res[b.id]===r).n)+' '+r.bm.toFixed(2)).join(' · ')}</p>`}
 function stats(){if(!agg)return;const mine=Object.keys(me.t).length,pass=Object.keys(me.p).length;
   $('#stats').innerHTML=`<span><b>${agg.people}</b> 명 참여</span><span><b>${agg.votes}</b> 표</span><span>내 진행 <b>${mine+pass}</b> / ${B.length}</span>`}
 /* ---------- vote view ---------- */
@@ -359,10 +368,10 @@ let arm=0;$('#passRest').onclick=e=>{const L=B.filter(b=>!me.t[b.id]&&!me.p[b.id
 let arm2=0;$('#reset').onclick=e=>{if(Date.now()-arm2>3000){arm2=Date.now();e.target.textContent='한 번 더 누르면 전체 초기화';setTimeout(()=>e.target.textContent='내 투표 전체 초기화',3000);return}
   me={t:{},p:{}};e.target.textContent='내 투표 전체 초기화';changed();renderVote()};
 /* ---------- results ---------- */
-function renderResults(){if(!agg)return;const min=+$('#minv').value;
-  const rows=B.map(b=>({b,r:agg.res[b.id]})).filter(x=>x.r.n>=min).sort((x,y)=>y.r.med-x.r.med||y.r.bm-x.r.bm);
-  $('#resBoard').innerHTML=TIERS.map(t=>rowHTML(t,rows.filter(x=>x.r.med===t.k).map(x=>tile(x.b,`<span class="sc">${x.r.avg.toFixed(1)}</span>`)).join('').replace(/<span class="empty">여기에 놓기<\/span>/,''))).join('').replace(/여기에 놓기/g,'아직 없음');
-  $('#rank').innerHTML=rows.map((x,i)=>{const t=TK[x.r.med];const d=TIERS.map(tt=>x.r.d[tt.k]?`<i style="width:${x.r.d[tt.k]/x.r.n*100}%;background:${tt.c}" title="${tt.l} ${x.r.d[tt.k]}"></i>`:'').join('');
+function renderResults(){if(!agg)return;renderCompare();const min=+$('#minv').value;
+  const rows=B.map(b=>({b,r:agg.res[b.id]})).filter(x=>x.r.n>=min).sort((x,y)=>tierR(y.r)-tierR(x.r)||y.r.bm-x.r.bm);
+  $('#resBoard').innerHTML=TIERS.map(t=>rowHTML(t,rows.filter(x=>tierR(x.r)===t.k).map(x=>tile(x.b,`<span class="sc">${x.r.avg.toFixed(1)}</span>`)).join('').replace(/<span class="empty">여기에 놓기<\/span>/,''))).join('').replace(/여기에 놓기/g,'아직 없음');
+  $('#rank').innerHTML=rows.map((x,i)=>{const t=TK[tierR(x.r)];const d=TIERS.map(tt=>x.r.d[tt.k]?`<i style="width:${x.r.d[tt.k]/x.r.n*100}%;background:${tt.c}" title="${tt.l} ${x.r.d[tt.k]}"></i>`:'').join('');
     return `<tr><td class="n">${i+1}</td><td><span class="tchip" style="background:${t.c};color:${t.dk?'#f4ecd8':'#16130c'}">${t.l}</span>${esc(x.b.n)}</td><td class="n">${x.r.avg.toFixed(2)}</td><td class="n">${x.r.n}</td><td class="n hide-s">${x.r.p}</td><td class="hide-s"><div class="dist">${d}</div></td></tr>`}).join('')||`<tr><td colspan="6" class="help">표가 ${min}개 이상 모인 브랜드가 아직 없어요.</td></tr>`;
   }
 $('#minv').onchange=renderResults;
@@ -376,7 +385,7 @@ function decodeCode(s){if(s.startsWith('PW26:'))return{id:Array.from(s).reduce((
 function notice(){const n=$('#notice');if(API){n.classList.remove('show');return}
   n.innerHTML='<b>집계 서버가 아직 연결되지 않았어요.</b> 투표는 이 브라우저에 임시로 저장됩니다.';n.classList.add('show')}
 /* ---------- routing ---------- */
-function route(){const h=location.hash.slice(1);view=h==='results'?'results':'vote';
+function route(){const h=location.hash.slice(1);view=h==='results'||h==='compare'?'results':'vote';
   document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==='v-'+view));
   document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===view));
   if(view==='vote')renderVote();else{sel=null;renderResults();if(API&&uid)pull()}dock()}
