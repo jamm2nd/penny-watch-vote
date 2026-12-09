@@ -130,8 +130,8 @@ function tally(votes){
     for(let k of Object.keys(v.p||{})){k=ALIAS[k]||k;if(BY[k]&&!t[k])p[k]=1}
     const xs=Object.values(t);if(!xs.length&&!Object.keys(p).length)continue;
     const sig=JSON.stringify(Object.entries(t).sort());if(xs.length&&seen.has(sig)){dup++;continue}seen.add(sig);
-    /* blanket ballots: 10+ ratings and 80%+ of them E */
-    if(xs.length>=10&&xs.filter(x=>x===1).length/xs.length>=.8){flood++;continue}
+    /* blanket ballots: 10+ ratings and 60%+ of them E */
+    if(xs.length>=10&&xs.filter(x=>x===1).length/xs.length>=.6){flood++;continue}
     ballots.push({t,p})}
   const T={},P={};let s=0,n=0;
   for(const b of ballots){for(const[k,x]of Object.entries(b.t)){(T[k]=T[k]||[0,0,0,0,0,0,0,0,0])[x]++;T[k][0]++;s+=x;n++}for(const k of Object.keys(b.p))P[k]=(P[k]||0)+1}
@@ -169,7 +169,7 @@ function render(st){
    ${MODE==='rank'?`<li>티어는 점수 순위로 나눴어요. 위에서부터 SSS ${QUOTA.map((q,i)=>TIERS[i].l+' '+Math.round(q*100)+'%').join(' · ').replace(/^SSS /,'')} 비율이고, 점수가 같은 브랜드는 같은 티어로 묶었어요.</li>`:`<li>SSS는 점수 ${SSS_CUT.toFixed(1)} 이상, 나머지는 점수를 반올림한 티어예요.</li>`}<li>같은 티어 안에서는 점수 순서예요.</li>
    <li>아무도 평가하지 않았거나, 답한 사람의 ${Math.round(PASS_SHARE*100)}% 이상이 PASS(모름)한 브랜드는 E 아래 <b>PASS</b> 줄에 따로 모았어요. 로고 옆 숫자는 PASS 비율이에요.</li>
    <li>표가 ${MIN_N}개 미만인 브랜드는 등급에서 뺐어요. PASS는 점수에 들어가지 않아요.</li>
-   <li>같은 사람이 같은 표를 두 번 낸 경우 ${st.dup}건은 하나로 쳤고, 10개 이상 매기면서 80% 이상을 E로 준 몰표 ${st.flood}건은 집계에서 뺐어요.</li></ul></div>`;
+   <li>같은 사람이 같은 표를 두 번 낸 경우 ${st.dup}건은 하나로 쳤고, 10개 이상 매기면서 60% 이상을 E로 준 몰표 ${st.flood}건은 집계에서 뺐어요.</li></ul></div>`;
   renderRank()}
 function renderRank(){
   const rows=RANKED.filter(b=>segF==='all'||b.s===segF);
