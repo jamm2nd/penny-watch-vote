@@ -115,6 +115,7 @@ body.dragging .dock,body.dragging .undo{display:none}
 .ctx .bk small{color:var(--mut);font-size:12px;font-weight:400}.ctx .bk:hover:not(:disabled){background:#3a4630}
 .ctx button:disabled{opacity:.35;cursor:default}
 .only-touch{display:none}@media (pointer:coarse){.only-touch{display:inline}.only-mouse{display:none}}
+.closed #v-vote .tile{pointer-events:none}.closed #passRest,.closed #reset,.closed #pool,.closed #passBin{display:none}
 .shade{position:fixed;inset:0;z-index:69;background:rgba(6,8,4,.55);display:none}.shade.show{display:block}
 .ctx.sheet{left:0!important;right:0;top:auto!important;bottom:0;width:auto;max-width:none;border-radius:18px 18px 0 0;border-width:1px 0 0;padding:10px 14px calc(14px + env(safe-area-inset-bottom));gap:10px;box-shadow:0 -12px 34px rgba(0,0,0,.6);animation:sheetUp .18s ease-out}
 @keyframes sheetUp{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
@@ -205,7 +206,8 @@ function loadLocal(){try{const v=JSON.parse(localStorage.getItem(LS));if(v)me=cl
 function saveLocal(){try{localStorage.setItem(LS,JSON.stringify({...me,s:8}))}catch(e){}}
 let dirty=false,writing=false,timer=null;
 function changed(){saveLocal();dirty=true;clearTimeout(timer);timer=setTimeout(flush,700);if(uid)docs.set(uid,me);recompute();stats()}
-async function flush(){if(!API||!dirty)return;if(writing){timer=setTimeout(flush,500);return}
+const CLOSED=true;/* voting closed 2026-12-10 */
+async function flush(){if(CLOSED||!API||!dirty)return;if(writing){timer=setTimeout(flush,500);return}
   writing=true;dirty=false;
   try{const r=await(await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({id:uid,t:me.t,p:me.p,code:PASS()})})).json();
     if(r.ok){saveFail=0;setSync('저장됨')}else if(r.error==='passcode'){dirty=true;askPass()}else{setSync('저장 실패: '+String(r.error||''))}}
@@ -382,7 +384,8 @@ const code=()=>'PW26.'+RID+'.'+B.map(b=>me.p[b.id]?'p':String(me.t[b.id]||0)).jo
 function decodeCode(s){if(s.startsWith('PW26:'))return{id:Array.from(s).reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7).toString(36),v:clean(JSON.parse(decodeURIComponent(escape(atob(s.slice(5))))))};
   const m=/^PW26\.([a-z0-9]{4,12})\.([0-8p]*)$/.exec(s);if(!m)throw 0;const t={},p={};
   Array.from(m[2]).forEach((c,i)=>{const b=B[i];if(!b)return;if(c==='p')p[b.id]=1;else if(c!=='0')t[b.id]=+c});return{id:m[1],v:clean({t,p})}}
-function notice(){const n=$('#notice');if(API){n.classList.remove('show');return}
+function notice(){const n=$('#notice');if(CLOSED){n.innerHTML='<b>투표가 마감되었어요. 참여해 주셔서 감사합니다!</b> 아래는 내가 낸 표이고, 더는 바뀌지 않아요. <a href="final/" style="color:var(--acc);font-weight:600">최종 결과 보기 →</a>';n.classList.add('show');document.body.classList.add('closed');return}
+  if(API){n.classList.remove('show');return}
   n.innerHTML='<b>집계 서버가 아직 연결되지 않았어요.</b> 투표는 이 브라우저에 임시로 저장됩니다.';n.classList.add('show')}
 /* ---------- routing ---------- */
 function route(){const h=location.hash.slice(1);view=h==='results'||h==='compare'?'results':'vote';

@@ -95,7 +95,7 @@ tbody tr{cursor:pointer}tbody tr:hover{background:#1d2417}
   <img src="../brand-header.webp" alt="Penny Watch · The 2026 Tier List">
   <div class="final">FINAL RESULTS</div>
   <div class="sum" id="sum"></div>
-  <span class="tag" id="tag">실시간 집계</span> <a class="tag" href="../" style="text-decoration:none;color:var(--acc)">← 투표하러 가기</a>
+  <span class="tag" id="tag">2026.12.10 투표 마감 · 최종</span> <a class="tag" href="../" style="text-decoration:none;color:var(--acc)">← 투표하러 가기</a>
 </header>
 <div id="main"><p class="load">결과를 불러오는 중…</p></div>
 </div>
@@ -108,6 +108,10 @@ const TIERS=[{k:8,l:'SSS',c:'#e2c06a'},{k:7,l:'SS',c:'#e8dcb8'},{k:6,l:'S',c:'#c
 const TK=Object.fromEntries(TIERS.map(t=>[t.k,t]));
 const SEG={haute:'하이엔드',luxury:'럭셔리',premium:'프리미엄',accessible:'대중',independent:'독립',micro:'마이크로'};
 const ALIAS={benlydesign:'benlywatch'};
+/* voting closed 2026-12-10 04:40 KST: only these ballots count */
+const FROZEN=new Set('cltest01,i1fqtu1g,98n1cv32,jjntdqxo,urtg3bdf,rosiqcyw,pq5m1e8t,y486umee,3h7licbs,bnmr904x,miucstgv,1scnaz04,d5sbsry8,2qgens6a,498v42a8,vvajq162,jdro8y9l,mb1ov4gz,r935dlig,vh17rthh,ftgf3fxe,m466ivid,7s909k3e,x2ij16yf,phylxed3,uu0hw0ir,17fzq973,cvxm5rco,2uq68n2b,57h1zefm,97lkbqce,mhh4j32h,mdfvfc3q,iezz8zjp,924i5a2j,7jqayna5,7hb1iytl,3hgx2syv,2d0dkyqn,v1x5g2t7,1w20kdmt,hkcxwrc7,vgrhlwoo,ufajf1io,9juwg3nm,wkrx8vch,ywvqiabc,2s31s1gz,gawktz4t,m70loyx6,t27wlbdb,acbbe0kj'.split(','));
+/* same-pattern block ballots: every major E, SSS only for the same few independents (URWERK, Krayon, ...) */
+const EXCLUDE=new Set(['vgrhlwoo','9juwg3nm','wkrx8vch','hkcxwrc7','ftgf3fxe']);
 const SSS_CUT=7.0,C=2,MIN_N=3;
 /* rank-based tiers: share of ranked brands per tier, top to bottom (SSS..E) */
 const QUOTA=[.03,.06,.11,.17,.20,.19,.14,.10];
@@ -125,13 +129,11 @@ const chip=k=>{const t=TK[k];return `<span class="tchip" style="background:${t.c
 /* ---------- tally ---------- */
 function tally(votes){
   const ballots=[];const seen=new Set();let dup=0,flood=0;
-  for(const v of votes){const t={},p={};
+  for(const v of votes){if(!FROZEN.has(String(v.id)))continue;if(EXCLUDE.has(String(v.id))){flood++;continue}const t={},p={};
     for(let[k,x]of Object.entries(v.t||{})){k=ALIAS[k]||k;x=+x;if(BY[k]&&x>=1&&x<=8&&!(t[k]>x))t[k]=x}
     for(let k of Object.keys(v.p||{})){k=ALIAS[k]||k;if(BY[k]&&!t[k])p[k]=1}
     const xs=Object.values(t);if(!xs.length&&!Object.keys(p).length)continue;
     const sig=JSON.stringify(Object.entries(t).sort());if(xs.length&&seen.has(sig)){dup++;continue}seen.add(sig);
-    /* blanket ballots: 10+ ratings and 60%+ of them E */
-    if(xs.length>=10&&xs.filter(x=>x===1).length/xs.length>=.6){flood++;continue}
     ballots.push({t,p})}
   const T={},P={};let s=0,n=0;
   for(const b of ballots){for(const[k,x]of Object.entries(b.t)){(T[k]=T[k]||[0,0,0,0,0,0,0,0,0])[x]++;T[k][0]++;s+=x;n++}for(const k of Object.keys(b.p))P[k]=(P[k]||0)+1}
@@ -169,7 +171,7 @@ function render(st){
    ${MODE==='rank'?`<li>티어는 점수 순위로 나눴어요. 위에서부터 SSS ${QUOTA.map((q,i)=>TIERS[i].l+' '+Math.round(q*100)+'%').join(' · ').replace(/^SSS /,'')} 비율이고, 점수가 같은 브랜드는 같은 티어로 묶었어요.</li>`:`<li>SSS는 점수 ${SSS_CUT.toFixed(1)} 이상, 나머지는 점수를 반올림한 티어예요.</li>`}<li>같은 티어 안에서는 점수 순서예요.</li>
    <li>아무도 평가하지 않았거나, 답한 사람의 ${Math.round(PASS_SHARE*100)}% 이상이 PASS(모름)한 브랜드는 E 아래 <b>PASS</b> 줄에 따로 모았어요. 로고 옆 숫자는 PASS 비율이에요.</li>
    <li>표가 ${MIN_N}개 미만인 브랜드는 등급에서 뺐어요. PASS는 점수에 들어가지 않아요.</li>
-   <li>같은 사람이 같은 표를 두 번 낸 경우 ${st.dup}건은 하나로 쳤고, 10개 이상 매기면서 60% 이상을 E로 준 몰표 ${st.flood}건은 집계에서 뺐어요.</li></ul></div>`;
+   <li>같은 사람이 같은 표를 두 번 낸 경우 ${st.dup}건은 하나로 쳤고, Rolex·Patek 같은 메이저는 전부 E를 주고 URWERK·Krayon 등 같은 몇몇 독립 브랜드에만 SSS를 몰아준, 같은 패턴의 표 ${st.flood}건은 집계에서 뺐어요.</li></ul></div>`;
   renderRank()}
 function renderRank(){
   const rows=RANKED.filter(b=>segF==='all'||b.s===segF);
