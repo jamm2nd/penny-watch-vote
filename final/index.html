@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026 Penny Watch 티어리스트 · 최종 결과</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: the club's sealed annual verdict: formal, quiet, exact.
+   IDEA: an engraved results sheet, each brand a dossier you can open.
+   PICTURE: the final SSS→E board, then a per-brand ballot breakdown.
+   COLOUR and TYPE: G1 Bench Leather (olive leather, brass, cream); greens and warm hues only. Cinzel letters, Plex Sans KR body.
+   LAYOUT: crest header, summary line, board, ranking table, method note; brand dossier as a bottom sheet / side panel. */
+:root{color-scheme:dark;--bg:#12160d;--panel:#1a2014;--tile:#232c1d;--line:#36402a;--ink:#f1e7cf;--mut:#b3ac8e;--acc:#c9a45c;--logo:brightness(0) invert(.86) sepia(.5) hue-rotate(30deg) saturate(.7) drop-shadow(0 1.5px 1.2px rgba(0,0,0,.75))}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(ellipse 90% 50% at 50% -8%,rgba(255,214,140,.13),transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.55 'IBM Plex Sans KR',system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,14px)}
+@media (min-width:560px) and (max-aspect-ratio:1/1){.wrap{padding-left:9vw;padding-right:9vw}}
+header{padding:14px 0 0;text-align:center}
+header img{width:min(720px,100%);height:auto;display:block;margin:0 auto}
+.final{font:700 clamp(22px,3.4vw,34px)/1.1 'Cinzel',serif;letter-spacing:.12em;color:var(--acc);margin:6px 0 4px}
+.sum{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;color:var(--mut);font-size:14px;margin:6px 0 0}
+.sum b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;margin-top:10px;padding:3px 10px;border:1px solid var(--line);border-radius:99px;font-size:12px;color:var(--mut)}
+h2{font:600 20px/1.2 'Cinzel',serif;letter-spacing:.06em;margin:34px 0 10px}
+.help{color:var(--mut);font-size:15px;margin:0 0 12px;max-width:72ch}
+.board{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:20px}
+.row{display:grid;grid-template-columns:96px minmax(0,1fr);border-top:1px solid var(--line);min-height:84px}
+.row:first-child{border-top:0}
+.lab{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6px;color:#16130c}
+.lab b{font:700 30px/1 'Cinzel',serif}.lab span{font:600 10px/1 'Cinzel',serif;letter-spacing:.18em;text-transform:uppercase;margin-top:5px;opacity:.75}
+.lab small{font-size:11px;margin-top:6px;opacity:.7}
+.lab.dk{color:#f4ecd8}
+.zone{display:flex;flex-wrap:wrap;gap:6px;padding:8px;align-content:flex-start;background:var(--panel)}
+.empty{color:var(--mut);font-size:13px;align-self:center;padding:0 6px}
+.tile{position:relative;width:108px;height:80px;border-radius:8px;background:var(--tile);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:7px;cursor:pointer;color:var(--ink);flex:none;font:inherit}
+.tile:hover{border-color:#5a6844;background:#29331f}
+.tile img{display:block;max-width:100%;object-fit:contain;pointer-events:none;filter:var(--logo)}
+.tile .sym{max-height:40px}.tile .wm{max-height:11px;max-width:86%}.tile .full{max-height:44px;max-width:90%}
+.tile .txt{color:#d4d6bc;font:600 11px/1.15 'Cormorant Garamond',serif;letter-spacing:.06em;text-align:center}
+.tile .rk{position:absolute;left:5px;top:2px;font-size:10px;color:var(--mut);font-variant-numeric:tabular-nums}
+.tile .sc{position:absolute;right:5px;top:2px;font-size:11px;color:var(--mut);font-variant-numeric:tabular-nums}
+.tile:focus-visible,button:focus-visible,tr:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (max-width:760px){.row{grid-template-columns:64px minmax(0,1fr);min-height:66px}.lab b{font-size:22px}.lab span{font-size:8px}.tile{width:76px;height:58px;padding:5px}.tile .sym{max-height:28px}.tile .wm{max-height:8px}.tile .full{max-height:32px}.tile .rk,.tile .sc{font-size:9px}}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--mut);font-weight:500;padding:8px 6px;border-bottom:1px solid var(--line)}
+td{padding:7px 6px;border-bottom:1px solid #262e1d}
+tbody tr{cursor:pointer}tbody tr:hover{background:#1d2417}
+.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tchip{display:inline-block;min-width:38px;text-align:center;border-radius:5px;font:700 12px/20px 'Cinzel',serif;margin-right:8px}
+.dist{display:flex;height:10px;border-radius:3px;overflow:hidden;min-width:120px;background:#262e1d}.dist i{display:block;height:100%}
+@media (max-width:600px){.hide-s{display:none}}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.seg button{background:var(--panel);border:1px solid var(--line);color:var(--mut);border-radius:99px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;min-height:34px}
+.seg button.on{color:#16130c;background:var(--acc);border-color:var(--acc)}
+.note{margin:34px 0 60px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--mut);font-size:14px}
+.note b{color:var(--ink)}.note ul{margin:6px 0 0;padding-left:18px}
+/* dossier */
+.shade{position:fixed;inset:0;background:rgba(6,8,4,.6);z-index:40;display:none}.shade.on{display:block}
+.dos{position:fixed;z-index:41;background:#1b2215;border:1px solid var(--line);box-shadow:0 18px 40px rgba(0,0,0,.6);display:none;flex-direction:column;overflow:auto;
+  right:max(16px,calc((100vw - 1180px)/2));top:50%;transform:translateY(-50%);width:min(460px,calc(100vw - 32px));max-height:calc(100vh - 32px);border-radius:14px;padding:18px}
+.dos.on{display:flex}
+@media (max-width:760px){.dos{left:0;right:0;top:auto;bottom:0;transform:none;width:auto;max-height:88vh;border-radius:18px 18px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom))}}
+.dh{display:flex;gap:14px;align-items:center}
+.dh .tile{width:120px;height:88px;cursor:default;pointer-events:none}
+.dh .nm{font:600 19px/1.2 inherit}.dh .nm small{display:block;color:var(--mut);font-size:13px;font-weight:400;margin-top:4px}
+.big{display:flex;align-items:center;gap:12px;margin:14px 0 4px}
+.big .tchip{font-size:22px;line-height:40px;min-width:70px;margin:0}
+.big .rk{color:var(--mut);font-size:14px}.big .rk b{color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.kpis div{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center}
+.kpis b{display:block;font-size:19px;font-variant-numeric:tabular-nums}.kpis span{font-size:12px;color:var(--mut)}
+.bars{display:flex;flex-direction:column;gap:5px;margin:6px 0 10px}
+.bar{display:grid;grid-template-columns:40px minmax(0,1fr) 74px;align-items:center;gap:8px;font-size:13px}
+.bar .l{font:700 13px 'Cinzel',serif;text-align:center;border-radius:4px;line-height:22px;color:#16130c}.bar .l.dk{color:#f4ecd8}
+.bar .t{height:16px;background:#232b1c;border-radius:3px;overflow:hidden}.bar .t i{display:block;height:100%}
+.bar .v{color:var(--mut);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.say{font-size:14px;color:var(--ink);margin:4px 0 0;padding-left:16px}.say li{margin:3px 0}
+.dnav{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px}
+.dnav button{height:42px;border:1px solid #4a5638;border-radius:8px;background:linear-gradient(180deg,#323d26,#262f1d);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.dnav button:disabled{opacity:.35;cursor:default}
+.load{text-align:center;color:var(--mut);padding:40px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <img src="../brand-header.webp" alt="Penny Watch · The 2026 Tier List">
+  <div class="final">FINAL RESULTS</div>
+  <div class="sum" id="sum"></div>
+  <span class="tag" id="tag">샘플 · 실시간 표 기준</span>
+</header>
+<div id="main"><p class="load">결과를 불러오는 중…</p></div>
+</div>
+<div class="shade" id="shade"></div>
+<div class="dos" id="dos" role="dialog" aria-modal="true" aria-label="브랜드 평가"></div>
+<script>
+{
+const API='https://script.google.com/macros/s/AKfycbyCh_bLXSfXJopEEiHqshf_jMalMltfFPma5g9poujoGwM2UIuIfkN9onyyLaelMh8CnQ/exec';
+const TIERS=[{k:8,l:'SSS',c:'#e2c06a'},{k:7,l:'SS',c:'#e8dcb8'},{k:6,l:'S',c:'#c8d38a'},{k:5,l:'A',c:'#9fb06a'},{k:4,l:'B',c:'#6f8048',dk:1},{k:3,l:'C',c:'#4d5a35',dk:1},{k:2,l:'D',c:'#6b4a2c',dk:1},{k:1,l:'E',c:'#6e2522',dk:1}];
+const TK=Object.fromEntries(TIERS.map(t=>[t.k,t]));
+const SEG={haute:'하이엔드',luxury:'럭셔리',premium:'프리미엄',accessible:'대중',independent:'독립',micro:'마이크로'};
+const ALIAS={benlydesign:'benlywatch'};
+const SSS_CUT=7.0,C=2,MIN_N=3;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let B=[],BY={},LOGO={},R={},RANKED=[],cur=null,segF='all';
+function logo(b){
+  if(b.sym&&b.wm&&LOGO[b.sym]&&LOGO[b.wm])return `<img class="sym" src="${LOGO[b.sym]}" alt=""><img class="wm" src="${LOGO[b.wm]}" alt="">`;
+  const f=b.full||b.wm||b.sym;if(f&&LOGO[f])return `<img class="full" src="${LOGO[f]}" alt="">`;
+  return `<span class="txt">${esc(b.n)}</span>`}
+const chip=k=>{const t=TK[k];return `<span class="tchip" style="background:${t.c};color:${t.dk?'#f4ecd8':'#16130c'}">${t.l}</span>`};
+/* ---------- tally ---------- */
+function tally(votes){
+  const ballots=[];const seen=new Set();let dup=0,flood=0;
+  for(const v of votes){const t={},p={};
+    for(let[k,x]of Object.entries(v.t||{})){k=ALIAS[k]||k;x=+x;if(BY[k]&&x>=1&&x<=8&&!(t[k]>x))t[k]=x}
+    for(let k of Object.keys(v.p||{})){k=ALIAS[k]||k;if(BY[k]&&!t[k])p[k]=1}
+    const xs=Object.values(t);if(!xs.length&&!Object.keys(p).length)continue;
+    const sig=JSON.stringify(Object.entries(t).sort());if(xs.length&&seen.has(sig)){dup++;continue}seen.add(sig);
+    /* blanket ballots: 10+ ratings and 80%+ of them E */
+    if(xs.length>=10&&xs.filter(x=>x===1).length/xs.length>=.8){flood++;continue}
+    ballots.push({t,p})}
+  const T={},P={};let s=0,n=0;
+  for(const b of ballots){for(const[k,x]of Object.entries(b.t)){(T[k]=T[k]||[0,0,0,0,0,0,0,0,0])[x]++;T[k][0]++;s+=x;n++}for(const k of Object.keys(b.p))P[k]=(P[k]||0)+1}
+  const gm=n?s/n:4.5;R={};
+  for(const b of B){const d=T[b.id]||[0,0,0,0,0,0,0,0,0],m=d[0];let sum=0,sq=0;for(let k=1;k<=8;k++){sum+=k*d[k];sq+=k*k*d[k]}
+    const avg=m?sum/m:0,bm=(sum+C*gm)/(m+C),sd=m>1?Math.sqrt(Math.max(0,sq/m-avg*avg)):0;
+    let mode=8;for(let k=7;k>=1;k--)if(d[k]>d[mode])mode=k;
+    const tier=m<MIN_N?0:bm>=SSS_CUT?8:Math.min(7,Math.max(1,Math.round(bm)));
+    R[b.id]={n:m,d,avg,bm,sd,mode,p:P[b.id]||0,tier,hi:m?(d[6]+d[7]+d[8])/m:0}}
+  RANKED=B.filter(b=>R[b.id].tier).sort((a,b)=>R[b.id].tier-R[a.id].tier||R[b.id].bm-R[a.id].bm);
+  RANKED.forEach((b,i)=>R[b.id].rank=i+1);
+  const segs={};for(const b of RANKED){segs[b.s]=(segs[b.s]||0)+1;R[b.id].srank=segs[b.s]}
+  for(const b of RANKED)R[b.id].scount=segs[b.s];
+  return {people:ballots.filter(b=>Object.keys(b.t).length).length,votes:n,dup,flood,gm}}
+/* ---------- render ---------- */
+function render(st){
+  $('#sum').innerHTML=`<span><b>${st.people}</b>명 참여</span><span><b>${st.votes.toLocaleString()}</b>표</span><span><b>${RANKED.length}</b>개 브랜드 등급</span>`;
+  const tile=b=>`<button class="tile" data-id="${esc(b.id)}" title="${esc(b.n)}" aria-label="${esc(b.n)}"><span class="rk">${R[b.id].rank}</span>${logo(b)}<span class="sc">${R[b.id].bm.toFixed(1)}</span></button>`;
+  const board=TIERS.map(t=>{const list=RANKED.filter(b=>R[b.id].tier===t.k);
+    return `<div class="row"><div class="lab${t.dk?' dk':''}" style="background:${t.c}"><b>${t.l}</b><span>Class</span><small>${list.length}</small></div><div class="zone">${list.map(tile).join('')||'<span class="empty">없음</span>'}</div></div>`}).join('');
+  const few=B.filter(b=>!R[b.id].tier);
+  $('#main').innerHTML=`<div class="board">${board}</div>
+  <h2>Ranking</h2><p class="help">로고나 줄을 누르면 그 브랜드가 어떤 평가를 받았는지 볼 수 있어요. 오른쪽 위 숫자는 티어를 정한 점수예요.</p>
+  <div class="seg" id="seg">${[['all','전체'],...Object.entries(SEG)].map(([k,l])=>`<button data-s="${k}" class="${segF===k?'on':''}">${l}</button>`).join('')}</div>
+  <div class="scroll"><table><thead><tr><th class="n">#</th><th>브랜드</th><th class="n">점수</th><th class="n hide-s">평균</th><th class="n">표</th><th class="n hide-s">S 이상</th><th class="hide-s">분포 (SSS→E)</th></tr></thead><tbody id="rank"></tbody></table></div>
+  ${few.length?`<h2>표가 적은 브랜드</h2><p class="help">표가 ${MIN_N}개 미만이라 등급을 매기지 않았어요. 누르면 받은 표를 볼 수 있어요.</p><div class="zone" style="border:1px solid var(--line);border-radius:12px">${few.map(b=>`<button class="tile" data-id="${esc(b.id)}" title="${esc(b.n)}" aria-label="${esc(b.n)}">${logo(b)}<span class="sc">${R[b.id].n}표</span></button>`).join('')}</div>`:''}
+  <div class="note"><b>최종 집계 방식</b><ul>
+   <li>점수는 E=1 … SSS=8의 평균이에요. 표가 적은 브랜드가 몇 명의 표로 튀지 않도록 전체 평균(${st.gm.toFixed(2)}) 쪽으로 표 2개만큼 당겨서 계산했어요.</li>
+   <li>SSS는 점수 ${SSS_CUT.toFixed(1)} 이상, 나머지는 점수를 반올림한 티어예요. 같은 티어 안에서는 점수 순서예요.</li>
+   <li>표가 ${MIN_N}개 미만인 브랜드는 등급에서 뺐어요. PASS(모름)는 점수에 들어가지 않아요.</li>
+   <li>같은 사람이 같은 표를 두 번 낸 경우 ${st.dup}건은 하나로 쳤고, 10개 이상 매기면서 80% 이상을 E로 준 몰표 ${st.flood}건은 집계에서 뺐어요.</li></ul></div>`;
+  renderRank()}
+function renderRank(){
+  const rows=RANKED.filter(b=>segF==='all'||b.s===segF);
+  $('#rank').innerHTML=rows.map(b=>{const r=R[b.id];const d=TIERS.map(t=>r.d[t.k]?`<i style="width:${r.d[t.k]/r.n*100}%;background:${t.c}"></i>`:'').join('');
+    return `<tr data-id="${esc(b.id)}" tabindex="0"><td class="n">${r.rank}</td><td>${chip(r.tier)}${esc(b.n)}</td><td class="n"><b>${r.bm.toFixed(2)}</b></td><td class="n hide-s">${r.avg.toFixed(2)}</td><td class="n">${r.n}</td><td class="n hide-s">${Math.round(r.hi*100)}%</td><td class="hide-s"><div class="dist">${d}</div></td></tr>`}).join('');
+  document.querySelectorAll('#seg button').forEach(x=>x.classList.toggle('on',x.dataset.s===segF))}
+/* ---------- dossier ---------- */
+function openDos(id){const b=BY[id],r=R[id];if(!b)return;cur=id;const m=r.n;
+  const bars=TIERS.map(t=>`<div class="bar"><span class="l${t.dk?' dk':''}" style="background:${t.c}">${t.l}</span><span class="t"><i style="width:${m?r.d[t.k]/m*100:0}%;background:${t.c}"></i></span><span class="v">${r.d[t.k]}명 · ${m?Math.round(r.d[t.k]/m*100):0}%</span></div>`).join('');
+  const say=[];
+  if(m){say.push(`가장 많이 받은 티어는 <b>${TK[r.mode].l}</b>예요 (${r.d[r.mode]}명, ${Math.round(r.d[r.mode]/m*100)}%).`);
+    say.push(`S 이상을 준 사람은 ${Math.round(r.hi*100)}%, C 이하를 준 사람은 ${Math.round((r.d[1]+r.d[2]+r.d[3])/m*100)}%예요.`);
+    say.push(m<2?'아직 표가 하나뿐이에요.':r.sd<.9?`의견이 잘 모였어요 (표준편차 ${r.sd.toFixed(2)}).`:r.sd<1.4?`의견이 조금 갈렸어요 (표준편차 ${r.sd.toFixed(2)}).`:`의견이 크게 갈렸어요 (표준편차 ${r.sd.toFixed(2)}).`)}
+  if(r.p)say.push(`${r.p}명은 잘 몰라서 PASS했어요.`);
+  const i=RANKED.indexOf(b);
+  $('#dos').innerHTML=`<div class="dh"><div class="tile">${logo(b)}</div><div class="nm">${esc(b.n)}<small>${SEG[b.s]||''}</small></div></div>
+   <div class="big">${r.tier?chip(r.tier):'<span class="tchip" style="background:#36402a;color:var(--mut)">—</span>'}<span class="rk">${r.tier?`전체 <b>${r.rank}</b>위 / ${RANKED.length} · ${SEG[b.s]} <b>${r.srank}</b>위 / ${r.scount}`:`표 ${MIN_N}개 미만으로 등급 없음`}</span></div>
+   <div class="kpis"><div><b>${r.bm.toFixed(2)}</b><span>점수</span></div><div><b>${m?r.avg.toFixed(2):'—'}</b><span>단순평균</span></div><div><b>${m}</b><span>표</span></div><div><b>${r.p}</b><span>PASS</span></div></div>
+   <div class="bars">${bars}</div><ul class="say">${say.map(s=>`<li>${s}</li>`).join('')}</ul>
+   <div class="dnav"><button data-a="prev"${i>0?'':' disabled'}>‹ ${i>0?esc(RANKED[i-1].n.slice(0,10)):'이전'}</button><button data-a="close">닫기</button><button data-a="next"${i>=0&&i<RANKED.length-1?'':' disabled'}>${i>=0&&i<RANKED.length-1?esc(RANKED[i+1].n.slice(0,10)):'다음'} ›</button></div>`;
+  $('#dos').classList.add('on');$('#shade').classList.add('on');$('#dos').scrollTop=0;
+  if(location.hash!=='#brand-'+id)history.replaceState(null,'','#brand-'+id)}
+function closeDos(){cur=null;$('#dos').classList.remove('on');$('#shade').classList.remove('on');if(location.hash)history.replaceState(null,'',location.pathname)}
+function step(d){const i=RANKED.findIndex(b=>b.id===cur);const nx=RANKED[i+d];if(nx)openDos(nx.id)}
+document.addEventListener('click',e=>{const a=e.target.closest('#dos button');if(a){if(a.dataset.a==='close')closeDos();else step(a.dataset.a==='next'?1:-1);return}
+  const s=e.target.closest('#seg button');if(s){segF=s.dataset.s;renderRank();return}
+  const t=e.target.closest('[data-id]');if(t&&!e.target.closest('#dos'))openDos(t.dataset.id)});
+$("#shade").onclick=closeDos;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)closeDos();if(cur&&e.key==='ArrowRight')step(1);if(cur&&e.key==='ArrowLeft')step(-1);
+  if(e.key==='Enter'&&e.target.matches('tr[data-id]'))openDos(e.target.dataset.id)});
+/* ---------- boot ---------- */
+(async()=>{
+  try{B=await(await fetch('../brands.json')).json();B.forEach(b=>BY[b.id]=b)}catch(e){$('#main').innerHTML='<p class="load">브랜드 목록을 불러오지 못했어요.</p>';return}
+  let votes=[];try{const r=await(await fetch(API)).json();votes=r.votes||[]}catch(e){$('#main').innerHTML='<p class="load">표를 불러오지 못했어요. 새로 고침해 주세요.</p>';return}
+  const st=tally(votes);render(st);
+  const h=location.hash.match(/^#brand-([a-z0-9-]+)$/);if(h)openDos(h[1]);
+  const toURL=v=>{try{const m=/^data:(image\/(?:png|svg\+xml));base64,([A-Za-z0-9+/=]+)$/.exec(v);if(!m)return null;const bin=atob(m[2]),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return URL.createObjectURL(new Blob([u],{type:m[1]}))}catch(e){return null}};
+  let pending=4;[1,2,3,4].forEach(i=>fetch(`../logos-${i}.json`).then(r=>r.json()).then(p=>{for(const[k,v]of Object.entries(p)){const u=toURL(v);if(u)LOGO[k]=u}}).catch(()=>{}).finally(()=>{if(--pending===0){render(st);if(cur)openDos(cur)}}));
+})();
+}
+</script>
+</body>
+</html>
